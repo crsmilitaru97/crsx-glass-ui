@@ -1,0 +1,17 @@
+<button
+  type="button"
+  (click)="toggle()"
+  class="toggle-switch"
+  [class.is-small]="size() === 'small'"
+  [class.is-medium]="size() === 'medium'"
+  [class.is-large]="size() === 'large'"
+  role="switch"
+  [attr.aria-checked]="isChecked()"
+  [disabled]="loading() || disabled()"
+  [class.is-loading]="loading()"
+  [class.skeleton-active]="loading()"
+  [style.backgroundColor]="isChecked() && onColor() ? onColor() : null">
+  @if (!loading()) {
+    <span class="toggle-thumb"></span>
+  }
+</button>

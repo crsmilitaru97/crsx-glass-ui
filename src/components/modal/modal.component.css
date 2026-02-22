@@ -1,0 +1,103 @@
+:host {
+  display: contents;
+}
+
+.modal-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  animation: backdrop-anim-in 300ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.modal-dialog {
+  position: relative;
+  z-index: 1001;
+  width: 90%;
+  max-width: 40rem;
+  animation: modal-scale-in 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: var(--glass-bg-dark);
+  backdrop-filter: blur(var(--glass-blur-lg));
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--glass-border-color);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--glass-border-color-faint);
+  flex-shrink: 0;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color-light);
+}
+
+.close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: var(--border-radius-full);
+  background-color: var(--glass-bg);
+  color: var(--text-color-light);
+  cursor: pointer;
+  transition: all 200ms ease-in-out;
+  outline: none;
+  font-size: 1.25rem;
+}
+
+.close-button:hover:not(:disabled) {
+  background-color: var(--glass-bg-hover);
+  transform: rotate(90deg);
+}
+
+.close-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.modal-body {
+  padding: 1.5rem;
+  color: var(--text-color-medium);
+  overflow-y: auto;
+}
+
+@keyframes backdrop-anim-in {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+  }
+  to {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+  }
+}
+
+@keyframes modal-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

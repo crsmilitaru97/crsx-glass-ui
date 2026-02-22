@@ -1,0 +1,25 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Normal">
+        <div class="menubar-container">
+          <crsx-menubar [items]="menuItems"></crsx-menubar>
+        </div>
+      </crsx-group>
+      <crsx-group label="Custom Submenu Icon">
+        <div class="menubar-container">
+          <crsx-menubar [items]="menuItems" submenuIcon="fa-solid fa-chevron-down"></crsx-menubar>
+        </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="component-showcase-vertical-flow">
+          <crsx-menubar [items]="[]" [loading]="true"></crsx-menubar>
+          <crsx-menubar [items]="menuItems" [disabled]="true"></crsx-menubar>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="menubarCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

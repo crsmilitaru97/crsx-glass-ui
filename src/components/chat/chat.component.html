@@ -1,0 +1,72 @@
+<div class="chat-container" [class.is-loading]="loading()" [class.is-disabled]="disabled()">
+  @if (loading()) {
+    <div class="chat-skeleton-view">
+      <div class="skeleton-message is-bot">
+        <div class="skeleton-line short skeleton-active"></div>
+      </div>
+      <div class="skeleton-message is-user">
+        <div class="skeleton-line medium skeleton-active"></div>
+      </div>
+      <div class="skeleton-message is-bot">
+        <div class="skeleton-line long skeleton-active"></div>
+      </div>
+    </div>
+    <div class="input-area-skeleton">
+      <div class="input-skeleton skeleton-active"></div>
+      <div class="button-skeleton skeleton-active"></div>
+    </div>
+  } @else {
+    @if(title()) {
+      <div class="chat-header">
+        <h4 class="chat-title">{{ title() }}</h4>
+      </div>
+    }
+    <div #messagesView class="messages-view">
+      @for (msg of messages(); track $index) {
+        <div class="message-row" [class.user-row]="msg.sender === 'user'" [class.bot-row]="msg.sender === 'bot'">
+          @if(msg.sender === 'bot' && botAvatar()) {
+            <crsx-avatar [src]="botAvatar()" size="small" class="chat-avatar"></crsx-avatar>
+          }
+          <div class="message-bubble" [class.user-message]="msg.sender === 'user'" [class.bot-message]="msg.sender === 'bot'">
+            <p>{{ msg.text }}</p>
+          </div>
+           @if(msg.sender === 'user' && userAvatar()) {
+            <crsx-avatar [src]="userAvatar()" size="small" class="chat-avatar"></crsx-avatar>
+          }
+        </div>
+      }
+      @if (isBotTyping()) {
+        <div class="message-row bot-row">
+           @if(botAvatar()) {
+            <crsx-avatar [src]="botAvatar()" size="small" class="chat-avatar"></crsx-avatar>
+          }
+          <div class="message-bubble bot-message is-typing">
+            <div class="typing-indicator">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="input-area">
+      <input
+        type="text"
+        class="chat-input"
+        [placeholder]="placeholder()"
+        [value]="newMessage()"
+        (input)="onInput($event)"
+        (keydown)="onKeydown($event)"
+        [disabled]="disabled() || isBotTyping()">
+      <button
+        type="button"
+        class="send-button"
+        (click)="sendMessage()"
+        [disabled]="disabled() || !newMessage().trim() || isBotTyping()"
+        aria-label="Send message">
+        <i [class]="sendIcon()"></i>
+      </button>
+    </div>
+  }
+</div>

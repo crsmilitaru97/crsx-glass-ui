@@ -1,0 +1,28 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="By Size">
+        <div class="toggle-container">
+          <crsx-toggle [(isChecked)]="toggleState" size="small"></crsx-toggle>
+          <crsx-toggle [(isChecked)]="toggleState" size="medium"></crsx-toggle>
+          <crsx-toggle [(isChecked)]="toggleState" size="large"></crsx-toggle>
+        </div>
+      </crsx-group>
+      <crsx-group label="Custom Color">
+         <div class="toggle-container">
+          <crsx-toggle [(isChecked)]="toggleState" onColor="#22c55e"></crsx-toggle>
+          <crsx-toggle [(isChecked)]="toggleState" onColor="#f59e0b"></crsx-toggle>
+         </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="component-showcase-vertical-flow">
+          <crsx-toggle [loading]="true"></crsx-toggle>
+          <crsx-toggle [disabled]="true"></crsx-toggle>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="toggleCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

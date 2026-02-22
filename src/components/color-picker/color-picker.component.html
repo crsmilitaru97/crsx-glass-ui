@@ -1,0 +1,60 @@
+<div class="color-picker-wrapper">
+  @if (label()) {
+    <label [for]="triggerId" class="color-picker-label">{{ label() }}</label>
+  }
+
+  <div class="color-picker-container">
+    @if (loading()) {
+      <div 
+        class="color-picker-trigger-skeleton skeleton-active"
+        [class.is-small]="size() === 'small'"
+        [class.is-medium]="size() === 'medium'"
+        [class.is-large]="size() === 'large'">
+      </div>
+    } @else {
+      <button
+        [id]="triggerId"
+        type="button"
+        class="color-picker-trigger"
+        [class.is-small]="size() === 'small'"
+        [class.is-medium]="size() === 'medium'"
+        [class.is-large]="size() === 'large'"
+        (click)="togglePicker()"
+        [disabled]="disabled()"
+        [style.backgroundColor]="selectedColor()">
+      </button>
+    }
+
+    @if (isOpen() && !loading()) {
+      <div class="color-picker-panel" [style]="panelStyle()">
+        <div class="color-swatches-grid">
+          @for (color of colors(); track color) {
+            <button
+              type="button"
+              class="color-swatch"
+              [class.is-selected]="selectedColor() === color"
+              [style.backgroundColor]="color"
+              (click)="selectColor(color)"
+              [attr.aria-label]="color">
+              @if (selectedColor() === color) {
+                <i class="fa-solid fa-check checkmark-icon" [class.is-light]="isLight(color)"></i>
+              }
+            </button>
+          }
+        </div>
+        @if (showHexInput()) {
+          <div class="color-picker-divider"></div>
+          <div class="hex-input-container">
+            <input
+              type="text"
+              class="hex-input"
+              [value]="selectedColor()"
+              (input)="onHexInput($event)"
+            />
+            <div class="hex-input-preview" [style.backgroundColor]="selectedColor()"></div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

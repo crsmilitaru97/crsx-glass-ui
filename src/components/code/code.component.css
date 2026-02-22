@@ -1,0 +1,111 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.code-editor-container {
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(10, 10, 20, 0.5); /* Darker, cooler background */
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--glass-border-color-faint);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.ce-inner {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 8px;
+  background: transparent;
+  color: #f8f8f2; /* Default text - Monokai off-white */
+  padding: 1rem;
+}
+
+.ce-linenos {
+  user-select: none;
+  color: #888;
+  text-align: right;
+  padding-right: 8px;
+  font-size: 0.9rem;
+  padding-top: 6px;
+  line-height: 1.5;
+}
+
+.ce-editor-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ce-highlight,
+.ce-textarea {
+  margin: 0;
+  padding: 6px 8px;
+  white-space: pre;
+  overflow: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.ce-highlight {
+  min-height: 100%;
+  pointer-events: none;
+  word-break: break-all;
+}
+
+.ce-textarea {
+  position: absolute;
+  inset: 0;
+  resize: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--primary-color);
+  outline: none;
+}
+
+.code-editor-container.is-readonly .ce-textarea {
+  cursor: default;
+  caret-color: transparent;
+}
+
+/* Monokai-inspired Theme */
+.token-comment {
+  color: #75715e;
+  font-style: italic;
+}
+.token-string {
+  color: #e6db74; /* Yellow */
+}
+.token-keyword {
+  color: #f92672; /* Pink */
+}
+.token-literal {
+  color: #ae81ff; /* Purple */
+}
+.token-punctuation {
+  color: #f8f8f2; /* Default text color */
+}
+.token-tag {
+  color: #f92672; /* Pink, like keywords */
+}
+.token-attribute {
+  color: #a6e22e; /* Lime Green */
+}
+.token-decorator {
+  color: #66d9ef; /* Cyan */
+  font-style: italic;
+}
+.token-function {
+  color: #a6e22e; /* Lime Green */
+}
+.token-type {
+  color: #66d9ef; /* Cyan */
+  font-style: italic;
+}

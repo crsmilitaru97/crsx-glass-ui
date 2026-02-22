@@ -1,0 +1,43 @@
+<div class="calendar-container" [class.is-disabled]="disabled()">
+  @if (loading()) {
+    <div class="calendar-header">
+      <div class="nav-button-skeleton skeleton-active"></div>
+      <div class="month-year-skeleton skeleton-active"></div>
+      <div class="nav-button-skeleton skeleton-active"></div>
+    </div>
+    <div class="calendar-body">
+      <div class="days-grid-skeleton skeleton-active"></div>
+    </div>
+  } @else {
+    <div class="calendar-header">
+      <button type="button" class="nav-button" (click)="previousMonth()" [disabled]="disabled()">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <div class="month-year-display">{{ currentMonthAndYear() }}</div>
+      <button type="button" class="nav-button" (click)="nextMonth()" [disabled]="disabled()">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+    <div class="calendar-body">
+      <div class="days-of-week-grid">
+        @for(day of daysOfWeek; track day) {
+          <div class="day-of-week">{{ day }}</div>
+        }
+      </div>
+      <div class="days-grid">
+        @for(day of calendarGrid(); track day.date.getTime()) {
+          <button
+            type="button"
+            class="day-cell"
+            [class.is-other-month]="!day.isCurrentMonth"
+            [class.is-today]="day.isToday"
+            [class.is-selected]="day.isSelected"
+            (click)="selectDate(day)"
+            [disabled]="disabled() || day.isDisabled">
+            {{ day.date.getDate() }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>

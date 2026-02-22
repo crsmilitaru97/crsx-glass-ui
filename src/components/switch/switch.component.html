@@ -1,0 +1,31 @@
+<div 
+  class="switch-container"
+  [class.is-loading]="loading()"
+  [class.is-disabled]="disabled()">
+  @if (loading()) {
+    <div 
+      class="switch-skeleton skeleton-active"
+      [class.is-small]="size() === 'small'"
+      [class.is-medium]="size() === 'medium'">
+    </div>
+  } @else {
+    <button 
+      type="button" 
+      class="switch-track"
+      [class.is-small]="size() === 'small'"
+      [class.is-medium]="size() === 'medium'"
+      (click)="toggle()"
+      [disabled]="disabled()"
+      [attr.aria-pressed]="selection() === 'right'">
+      
+      <div class="switch-thumb" [class.is-right]="selection() === 'right'">
+        <span class="switch-thumb-label">
+          {{ selection() === 'left' ? leftLabel() : rightLabel() }}
+        </span>
+      </div>
+      
+      <span class="switch-label" [class.is-hidden]="selection() === 'left'">{{ leftLabel() }}</span>
+      <span class="switch-label" [class.is-hidden]="selection() === 'right'">{{ rightLabel() }}</span>
+    </button>
+  }
+</div>

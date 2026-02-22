@@ -1,0 +1,43 @@
+<div class="menubar" [class.is-loading]="loading()" [class.is-disabled]="disabled()">
+  @if (loading()) {
+    @for (_ of [0, 1, 2, 3]; track $index) {
+      <div class="menu-item-skeleton skeleton-active"></div>
+    }
+  } @else {
+    @for (item of items(); track item; let i = $index) {
+      <div class="menu-item-container">
+        <button
+          type="button"
+          class="menu-item"
+          [class.is-open]="openMenuIndex() === i"
+          (click)="toggleSubmenu(i)"
+          [disabled]="disabled()">
+          @if (item.icon) {
+            <i [class]="item.icon + ' menu-item-icon'"></i>
+          }
+          <span>{{ item.label }}</span>
+          @if (item.children?.length) {
+            <i [class]="submenuIcon() + ' submenu-indicator-icon'"></i>
+          }
+        </button>
+
+        @if (openMenuIndex() === i && item.children?.length) {
+          <div class="submenu-panel" [style]="panelStyle()">
+            @for (child of item.children; track child) {
+              <button
+                type="button"
+                class="submenu-item"
+                (click)="onSubmenuItemClick()"
+                [disabled]="disabled()">
+                @if (child.icon) {
+                  <i [class]="child.icon + ' submenu-item-icon'"></i>
+                }
+                <span>{{ child.label }}</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

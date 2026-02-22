@@ -1,0 +1,36 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Normal">
+        <div class="paginator-showcase-container">
+          <crsx-paginator
+            [totalRecords]="paginatorTotalRecords"
+            [rows]="10"
+            [currentPage]="paginatorPage()"
+            (pageChange)="onPageChange($event)">
+          </crsx-paginator>
+        </div>
+      </crsx-group>
+      <crsx-group label="Fewer Pages Displayed">
+         <div class="paginator-showcase-container">
+           <crsx-paginator
+            [totalRecords]="paginatorTotalRecords"
+            [rows]="10"
+            [currentPage]="paginatorPage()"
+            [pageRangeDisplayed]="3"
+            (pageChange)="onPageChange($event)">
+          </crsx-paginator>
+         </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="component-showcase-vertical-flow">
+          <crsx-paginator [totalRecords]="paginatorTotalRecords" [loading]="true"></crsx-paginator>
+          <crsx-paginator [totalRecords]="paginatorTotalRecords" [disabled]="true"></crsx-paginator>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="paginatorCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

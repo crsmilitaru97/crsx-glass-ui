@@ -1,0 +1,27 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Interactive Code Editor">
+        <div class="code-editor-demo-container">
+          <crsx-switch 
+            leftLabel="TypeScript" 
+            rightLabel="HTML"
+            [selection]="codeExampleSwitchSelection()"
+            (selectionChange)="onCodeExampleSwitchChange($event)">
+          </crsx-switch>
+          @if (codeExampleSwitchSelection() === 'left') {
+            <crsx-code class="demo-code-editor" [(code)]="tsEditableCode"></crsx-code>
+          } @else {
+            <crsx-code class="demo-code-editor" [(code)]="htmlEditableCode"></crsx-code>
+          }
+        </div>
+      </crsx-group>
+      <crsx-group label="Read-only & Custom Font">
+        <crsx-code class="demo-code-editor" [code]="readonlyCodeExample()" [readonly]="true" fontSize="1rem"></crsx-code>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="codeComponentCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

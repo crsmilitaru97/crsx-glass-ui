@@ -1,0 +1,41 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Normal">
+        <div class="component-row">
+          <crsx-nav-menu 
+            class="demo-nav-menu" 
+            [items]="filteredNavItems()"
+            [selectedItem]="selectedNavItem()"
+            (selectionChange)="onNavSelect($event)"
+            [showSearch]="true"
+            (searchTermChange)="onSearchChange($event)">
+          </crsx-nav-menu>
+        </div>
+      </crsx-group>
+      <crsx-group label="Custom Widths">
+        <div class="component-row">
+          <crsx-nav-menu
+            class="demo-nav-menu"
+            [items]="filteredNavItems()"
+            expandedWidth="18rem"
+            collapsedWidth="5rem"
+            [selectedItem]="selectedNavItem()"
+            (selectionChange)="onNavSelect($event)"
+            [showSearch]="true"
+            (searchTermChange)="onSearchChange($event)">
+          </crsx-nav-menu>
+        </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="component-showcase-vertical-flow">
+          <crsx-nav-menu class="demo-nav-menu" [items]="[]" [loading]="true"></crsx-nav-menu>
+          <crsx-nav-menu class="demo-nav-menu" [items]="navItems.slice(0, 4)" [disabled]="true"></crsx-nav-menu>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="navMenuCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

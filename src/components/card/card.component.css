@@ -1,0 +1,39 @@
+.glass-card {
+  background-color: var(--glass-bg-dark);
+  backdrop-filter: blur(var(--glass-blur-lg));
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--glass-border-color);
+  box-shadow: var(--shadow-lg);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--glass-border-color-faint);
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-color-light);
+}
+
+.card-subtitle {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--text-color-medium);
+}
+
+.card-content {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.skeleton-container,
+.card-content:not([style*="padding"]) {
+  padding: 1.5rem;
+}

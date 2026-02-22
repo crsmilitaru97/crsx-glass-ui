@@ -1,0 +1,24 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="By Size">
+        <div class="input-container">
+          <crsx-input label="Small" size="small" placeholder="Small input"></crsx-input>
+          <crsx-input label="Medium" size="medium" placeholder="Medium input"></crsx-input>
+          <crsx-input label="Large" size="large" placeholder="Large input"></crsx-input>
+        </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="input-container">
+          <crsx-input label="Success" successMessage="Username is available." value="s.connor"></crsx-input>
+          <crsx-input label="Error" errorMessage="This field is required."></crsx-input>
+          <crsx-input label="Loading State" placeholder="Loading..." [loading]="true"></crsx-input>
+          <crsx-input label="Disabled State" placeholder="Disabled input" [disabled]="true"></crsx-input>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="inputCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

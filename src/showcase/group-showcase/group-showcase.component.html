@@ -1,0 +1,18 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Group Container">
+        <p>This component is used to group related content with a label.</p>
+      </crsx-group>
+      <crsx-group label="Toggleable Group" [toggleable]="true">
+        <p>This content can be collapsed and expanded by clicking the header.</p>
+      </crsx-group>
+      <crsx-group label="Initially Collapsed" [toggleable]="true" [collapsed]="true">
+        <p>You won't see this until you expand it.</p>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="groupCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

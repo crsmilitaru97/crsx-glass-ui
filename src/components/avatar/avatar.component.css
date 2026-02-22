@@ -1,0 +1,62 @@
+:host {
+  display: inline-block;
+}
+
+.avatar-container, .avatar-skeleton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--text-color-light);
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border-color);
+  overflow: hidden;
+  user-select: none;
+  transition: opacity 200ms ease-in-out;
+}
+
+.avatar-container.is-disabled {
+  opacity: 0.5;
+}
+
+/* Shape */
+.avatar-container.is-circle, .avatar-skeleton.is-circle {
+  border-radius: var(--border-radius-full);
+}
+
+.avatar-container.is-square, .avatar-skeleton.is-square {
+  border-radius: var(--border-radius-sm);
+}
+
+/* Size */
+.avatar-container.is-small, .avatar-skeleton.is-small {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 0.875rem;
+}
+.avatar-container.is-medium, .avatar-skeleton.is-medium {
+  width: 4rem;
+  height: 4rem;
+  font-size: 1.25rem;
+}
+.avatar-container.is-large, .avatar-skeleton.is-large {
+  width: 6rem;
+  height: 6rem;
+  font-size: 2rem;
+}
+
+/* Content */
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-icon {
+  line-height: 1;
+}
+
+/* Skeleton */
+.avatar-skeleton {
+  background-color: var(--glass-bg);
+}

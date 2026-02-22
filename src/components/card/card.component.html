@@ -1,0 +1,19 @@
+<div class="glass-card">
+  @if (loading()) {
+    <div class="skeleton-container">
+      <div class="skeleton-line title skeleton-active"></div>
+      <div class="skeleton-line skeleton-active"></div>
+      <div class="skeleton-line long skeleton-active"></div>
+    </div>
+  } @else {
+    @if(showHeader()) {
+      <div class="card-header">
+        @if(title()) { <h4 class="card-title">{{ title() }}</h4> }
+        @if(subtitle()) { <p class="card-subtitle">{{ subtitle() }}</p> }
+      </div>
+    }
+    <div class="card-content" [style.padding]="padding()">
+      <ng-content></ng-content>
+    </div>
+  }
+</div>

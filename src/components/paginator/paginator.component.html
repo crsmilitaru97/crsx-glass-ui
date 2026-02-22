@@ -1,0 +1,73 @@
+<div class="paginator-wrapper" [class.is-loading]="loading()" [class.is-disabled]="disabled()">
+  @if (loading()) {
+    <div class="paginator-container skeleton-active">
+      <div class="paginator-button-skeleton"></div>
+      <div class="paginator-button-skeleton"></div>
+      @for (_ of [0, 1, 2, 3, 4]; track $index) {
+        <div class="paginator-button-skeleton is-page-number"></div>
+      }
+      <div class="paginator-button-skeleton"></div>
+      <div class="paginator-button-skeleton"></div>
+    </div>
+  } @else {
+    <div class="paginator-container">
+      @if (showFirstLastButtons()) {
+        <button 
+          type="button" 
+          class="paginator-button" 
+          (click)="goToFirstPage()" 
+          [disabled]="disabled() || currentPage() === 1"
+          aria-label="First page">
+          <i class="fa-solid fa-angles-left"></i>
+        </button>
+      }
+      @if (showPrevNextButtons()) {
+        <button 
+          type="button" 
+          class="paginator-button" 
+          (click)="goToPreviousPage()" 
+          [disabled]="disabled() || currentPage() === 1"
+          aria-label="Previous page">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      }
+
+      @for (page of pageNumbers(); track page; let i = $index) {
+        @if (typeof page === 'number') {
+          <button 
+            type="button" 
+            class="paginator-button is-page-number" 
+            [class.is-active]="page === currentPage()"
+            (click)="goToPage(page)" 
+            [disabled]="disabled()"
+            [attr.aria-label]="'Go to page ' + page">
+            {{ page }}
+          </button>
+        } @else {
+          <span class="paginator-ellipsis">&hellip;</span>
+        }
+      }
+
+      @if (showPrevNextButtons()) {
+        <button 
+          type="button" 
+          class="paginator-button" 
+          (click)="goToNextPage()" 
+          [disabled]="disabled() || currentPage() === totalPages()"
+          aria-label="Next page">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      }
+      @if (showFirstLastButtons()) {
+        <button 
+          type="button" 
+          class="paginator-button" 
+          (click)="goToLastPage()" 
+          [disabled]="disabled() || currentPage() === totalPages()"
+          aria-label="Last page">
+          <i class="fa-solid fa-angles-right"></i>
+        </button>
+      }
+    </div>
+  }
+</div>

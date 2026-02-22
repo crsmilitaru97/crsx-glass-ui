@@ -1,0 +1,22 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="By Severity">
+        <div class="message-showcase-container">
+          <crsx-message severity="info" text="This is an informational message."></crsx-message>
+          <crsx-message severity="success" text="Operation completed successfully."></crsx-message>
+          <crsx-message severity="warning" text="Please check your input."></crsx-message>
+          <crsx-message severity="danger" text="An error occurred while saving."></crsx-message>
+        </div>
+      </crsx-group>
+       <crsx-group label="Closable & Custom Icon">
+        <div class="message-showcase-container">
+          <crsx-message severity="info" text="You can close this message." [closable]="true" icon="fa-solid fa-bell"></crsx-message>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="messageCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

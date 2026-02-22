@@ -1,0 +1,28 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Normal">
+        <div class="list-showcase-container">
+          <crsx-list 
+            [items]="listItems" 
+            [selectedItem]="selectedListItem()" 
+            (selectionChange)="onListItemSelect($event)"></crsx-list>
+        </div>
+      </crsx-group>
+      <crsx-group label="With Empty Message">
+        <div class="list-showcase-container">
+          <crsx-list [items]="[]" emptyMessage="No notifications found."></crsx-list>
+        </div>
+      </crsx-group>
+       <crsx-group label="States">
+        <div class="list-showcase-container">
+          <crsx-list [items]="[]" [loading]="true"></crsx-list>
+          <crsx-list [items]="listItems" [disabled]="true" [selectedItem]="selectedListItem()"></crsx-list>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="listCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

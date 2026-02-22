@@ -1,0 +1,136 @@
+.input-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-label {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-color-light);
+  padding-left: 0.25rem;
+}
+
+.input-container {
+  position: relative;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-color-dark);
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 1;
+  transition: color 200ms ease-in-out;
+}
+
+.input-icon-left {
+  left: 1rem;
+}
+
+.input-icon-right {
+  right: 1rem;
+}
+
+.glass-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius-sm);
+  color: var(--text-color-light);
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border-color);
+  backdrop-filter: blur(var(--glass-blur));
+  transition: all 300ms ease-in-out;
+}
+
+.input-container.has-icon-left .glass-input {
+  padding-left: 2.75rem;
+}
+
+.input-container.has-icon-right .glass-input {
+  padding-right: 2.75rem;
+}
+
+.glass-input::placeholder {
+  color: var(--text-color-dark);
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(var(--primary-color-rgb), 0.8);
+  box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.8);
+}
+
+.input-container:has(.glass-input:focus) .input-icon {
+  color: var(--text-color-light);
+}
+
+.glass-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.glass-input.is-loading {
+  cursor: wait;
+}
+
+.glass-input.is-loading::placeholder {
+  color: transparent;
+}
+
+/* Sizes */
+.input-wrapper.is-small .glass-input {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+.input-wrapper.is-small .input-icon { font-size: 0.875rem; }
+.input-wrapper.is-small .input-container.has-icon-left .glass-input { padding-left: 2.25rem; }
+.input-wrapper.is-small .input-container.has-icon-right .glass-input { padding-right: 2.25rem; }
+
+.input-wrapper.is-large .glass-input {
+  padding: 1rem 1.25rem;
+  font-size: 1.125rem;
+}
+.input-wrapper.is-large .input-icon { font-size: 1.25rem; }
+.input-wrapper.is-large .input-container.has-icon-left .glass-input { padding-left: 3rem; }
+.input-wrapper.is-large .input-container.has-icon-right .glass-input { padding-right: 3rem; }
+
+
+/* Validation states */
+.input-message {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  padding-left: 0.25rem;
+}
+
+.input-message.is-error {
+  color: var(--danger-color);
+}
+.input-container.is-invalid .glass-input {
+  border-color: var(--danger-color);
+}
+.input-container.is-invalid .glass-input:focus {
+  border-color: var(--danger-color);
+  box-shadow: 0 0 0 2px var(--danger-color);
+}
+.input-container.is-invalid .input-icon {
+  color: var(--danger-color);
+}
+
+.input-message.is-success {
+  color: var(--success-color);
+}
+.input-container.is-valid .glass-input {
+  border-color: var(--success-color);
+}
+.input-container.is-valid .glass-input:focus {
+  border-color: var(--success-color);
+  box-shadow: 0 0 0 2px var(--success-color);
+}
+.input-container.is-valid .input-icon {
+  color: var(--success-color);
+}

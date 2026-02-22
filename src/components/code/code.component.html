@@ -1,0 +1,30 @@
+<div 
+  class="code-editor-container" 
+  [class.is-readonly]="readonly()"
+  [style.font-size]="fontSize()"
+  [style.font-family]="fontFamily()">
+  <div class="ce-inner" [style.padding]="padding()">
+    @if (showLineNumbers()) {
+      <div class="ce-linenos">
+        @for (line of lineNumbers(); track $index) {
+          <div class="ce-lineno">{{ $index + 1 }}</div>
+        }
+      </div>
+    }
+
+    <div class="ce-editor-wrap">
+      <pre #highlight class="ce-highlight" aria-hidden="true" [innerHTML]="highlightedHtmlSafe()"></pre>
+      <textarea
+        #textarea
+        class="ce-textarea"
+        [attr.placeholder]="placeholder()"
+        [value]="code()"
+        (input)="onInput($event)"
+        (keydown)="onKeyDown($event)"
+        [disabled]="disabled()"
+        [readonly]="readonly()"
+        spellcheck="false"
+      ></textarea>
+    </div>
+  </div>
+</div>

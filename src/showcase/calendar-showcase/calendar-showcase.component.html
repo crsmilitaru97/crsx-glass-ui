@@ -1,0 +1,25 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Normal">
+        <div class="calendar-showcase-container">
+          <crsx-calendar [initialDate]="calendarDate()" (dateChange)="calendarDate.set($event)"></crsx-calendar>
+        </div>
+      </crsx-group>
+      <crsx-group label="With Date Range">
+        <div class="calendar-showcase-container">
+          <crsx-calendar [minDate]="calendarMinDate()" [maxDate]="calendarMaxDate()"></crsx-calendar>
+        </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="component-showcase-vertical-flow">
+          <crsx-calendar [loading]="true"></crsx-calendar>
+          <crsx-calendar [disabled]="true"></crsx-calendar>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="calendarCodeExample()" [readonly]="true" language="typescript" ariaLabel="Calendar component code example"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

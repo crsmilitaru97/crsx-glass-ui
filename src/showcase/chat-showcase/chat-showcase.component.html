@@ -1,0 +1,25 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Normal">
+        <div class="chat-showcase-container">
+          <crsx-chat 
+            title="Support Bot"
+            botAvatar="https://picsum.photos/id/10/200/200"
+            userAvatar="https://picsum.photos/id/355/200/200"
+            [initialMessages]="chatInitialMessages">
+          </crsx-chat>
+        </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="component-showcase-vertical-flow">
+          <crsx-chat [loading]="true"></crsx-chat>
+          <crsx-chat [disabled]="true"></crsx-chat>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="chatCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

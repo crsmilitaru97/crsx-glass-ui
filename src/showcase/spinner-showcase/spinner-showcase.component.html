@@ -1,0 +1,23 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="By Size">
+        <div class="spinner-showcase-container">
+          <crsx-spinner size="small"></crsx-spinner>
+          <crsx-spinner size="medium"></crsx-spinner>
+          <crsx-spinner size="large"></crsx-spinner>
+        </div>
+      </crsx-group>
+       <crsx-group label="Custom Color & Thickness">
+        <div class="spinner-showcase-container">
+          <crsx-spinner color="#f59e0b" thickness="2px"></crsx-spinner>
+          <crsx-spinner color="#22c55e" thickness="6px"></crsx-spinner>
+          <crsx-spinner color="#e6db74" thickness="8px"></crsx-spinner>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="spinnerCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

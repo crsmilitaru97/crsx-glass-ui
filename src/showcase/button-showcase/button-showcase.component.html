@@ -1,0 +1,37 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="By Severity">
+        <div class="button-container">
+          <crsx-button>Normal</crsx-button>
+          <crsx-button severity="success">Success</crsx-button>
+          <crsx-button severity="warning">Warning</crsx-button>
+          <crsx-button severity="danger">Danger</crsx-button>
+        </div>
+      </crsx-group>
+       <crsx-group label="By Size">
+        <div class="button-container">
+          <crsx-button size="small">Small</crsx-button>
+          <crsx-button size="medium" icon="fa-solid fa-star">Medium</crsx-button>
+          <crsx-button size="large" icon="fa-solid fa-download">Large</crsx-button>
+        </div>
+      </crsx-group>
+      <crsx-group label="By Variant">
+        <div class="button-container">
+          <crsx-button variant="solid">Solid</crsx-button>
+          <crsx-button variant="outline" severity="success">Outline</crsx-button>
+          <crsx-button variant="ghost" severity="danger">Ghost</crsx-button>
+        </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="component-showcase-vertical-flow">
+          <crsx-button [loading]="true">Loading...</crsx-button>
+          <crsx-button [disabled]="true">Disabled</crsx-button>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="buttonCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

@@ -1,0 +1,40 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Normal">
+        <div class="component-row">
+          <crsx-button (click)="isModalOpen.set(true)">Open Modal</crsx-button>
+        </div>
+      </crsx-group>
+      <crsx-group label="Loading State">
+        <div class="component-row">
+          <crsx-button (click)="isModalLoadingOpen.set(true)">Open Loading Modal</crsx-button>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="modalCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>
+
+<crsx-modal
+  [isOpen]="isModalOpen()"
+  (isOpenChange)="isModalOpen.set($event)"
+  title="User Agreement">
+  <div class="modal-demo-content">
+    <p>This is the content area of the modal. You can place any text, forms, or other components here.</p>
+    <p>By using this application, you agree to our terms of service and privacy policy. Please review them carefully before proceeding.</p>
+    <div class="modal-actions">
+      <crsx-button severity="danger" (click)="isModalOpen.set(false)">Decline</crsx-button>
+      <crsx-button severity="success" (click)="isModalOpen.set(false)">Accept</crsx-button>
+    </div>
+  </div>
+</crsx-modal>
+
+<crsx-modal
+  [isOpen]="isModalLoadingOpen()"
+  (isOpenChange)="isModalLoadingOpen.set($event)"
+  [loading]="true"
+  title="Loading Data">
+</crsx-modal>

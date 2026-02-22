@@ -1,0 +1,28 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Normal">
+        <crsx-card>
+          <div class="card-content-inner">
+            <h4>Glass Card</h4>
+            <p>This is the base container component with the glassmorphism effect.</p>
+          </div>
+        </crsx-card>
+      </crsx-group>
+      <crsx-group label="With Header">
+        <crsx-card title="User Profile" subtitle="Edit your account details below">
+           <div class="card-content-inner vertical-flow">
+            <crsx-input label="Username" value="s.connor"></crsx-input>
+            <crsx-button>Save Changes</crsx-button>
+           </div>
+        </crsx-card>
+      </crsx-group>
+      <crsx-group label="Loading">
+        <crsx-card [loading]="true"></crsx-card>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="cardCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

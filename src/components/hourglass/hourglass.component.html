@@ -1,0 +1,18 @@
+<div
+  class="hourglass"
+  [class.is-small]="size() === 'small'"
+  [class.is-medium]="size() === 'medium'"
+  [class.is-large]="size() === 'large'"
+  [style.--anim-duration]="speed() + 's'"
+  [style.--sand-color]="sandColor()"
+  [style.--frame-color]="frameColor()"
+  [style.--glass-color]="glassColor()">
+  <div class="top-frame"></div>
+  <div class="bottom-frame"></div>
+  <div class="glass-bulb top-bulb">
+    <div class="sand top-sand"></div>
+  </div>
+  <div class="glass-bulb bottom-bulb">
+    <div class="sand bottom-sand"></div>
+  </div>
+</div>

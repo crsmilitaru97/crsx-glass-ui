@@ -1,0 +1,72 @@
+.checkbox-wrapper {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  gap: 0.75rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.checkbox-box {
+  flex-shrink: 0;
+  border-radius: 0.375rem;
+  border: 1px solid var(--glass-border-color);
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 200ms ease-in-out;
+}
+
+.checkbox-wrapper:not(.is-loading):not(.is-disabled):hover .checkbox-box:not(.is-checked) {
+  background-color: var(--glass-bg-hover);
+}
+
+.checkbox-box.is-checked {
+  background-color: var(--primary-color);
+  border-color: transparent;
+}
+
+.checkmark {
+  color: white;
+}
+
+.checkbox-label {
+  color: var(--text-color-light);
+  font-weight: 500;
+}
+
+/* Sizes */
+.checkbox-wrapper.is-small .checkbox-box { height: 1.25rem; width: 1.25rem; }
+.checkbox-wrapper.is-small .checkmark { height: 1rem; width: 1rem; }
+.checkbox-wrapper.is-small .checkbox-label { font-size: 0.875rem; }
+
+.checkbox-wrapper.is-medium .checkbox-box { height: 1.5rem; width: 1.5rem; }
+.checkbox-wrapper.is-medium .checkmark { height: 1.25rem; width: 1.25rem; }
+.checkbox-wrapper.is-medium .checkbox-label { font-size: 1rem; }
+
+.checkbox-wrapper.is-large .checkbox-box { height: 1.75rem; width: 1.75rem; }
+.checkbox-wrapper.is-large .checkmark { height: 1.5rem; width: 1.5rem; }
+.checkbox-wrapper.is-large .checkbox-label { font-size: 1.125rem; }
+
+
+.checkbox-wrapper.is-loading {
+  cursor: wait;
+}
+
+.checkbox-wrapper.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

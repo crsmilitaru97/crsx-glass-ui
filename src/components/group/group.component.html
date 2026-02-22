@@ -1,0 +1,18 @@
+<div class="group-container" [class.is-collapsed]="collapsed()">
+  @if (label()) {
+    <div 
+      class="group-header" 
+      (click)="toggle()"
+      [class.is-toggleable]="toggleable()">
+      <h3 class="group-label">{{ label() }}</h3>
+      @if (toggleable()) {
+        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+      }
+    </div>
+  }
+  @if (!collapsed()) {
+    <div class="group-content">
+      <ng-content></ng-content>
+    </div>
+  }
+</div>

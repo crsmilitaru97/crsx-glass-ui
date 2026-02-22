@@ -1,0 +1,71 @@
+:host {
+  display: block;
+}
+
+.glass-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--glass-border-color-faint);
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-color-light);
+}
+
+.glass-message i {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.close-message-button {
+  margin-left: auto;
+  padding-left: 0.75rem;
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 200ms ease;
+  font-size: 1rem;
+}
+
+.close-message-button:hover {
+  opacity: 1;
+}
+
+/* Severity Styles */
+.glass-message--info {
+  background-color: rgba(var(--primary-color-rgb), 0.15);
+  border-color: rgba(var(--primary-color-rgb), 0.2);
+}
+.glass-message--info i {
+  color: var(--primary-color);
+}
+
+.glass-message--success {
+  background-color: rgba(var(--success-color-rgb), 0.15);
+  border-color: rgba(var(--success-color-rgb), 0.2);
+}
+.glass-message--success i {
+  color: var(--success-color);
+}
+
+.glass-message--warning {
+  background-color: rgba(var(--warning-color-rgb), 0.15);
+  border-color: rgba(var(--warning-color-rgb), 0.2);
+}
+.glass-message--warning i {
+  color: var(--warning-color);
+}
+
+.glass-message--danger {
+  background-color: rgba(var(--danger-color-rgb), 0.15);
+  border-color: rgba(var(--danger-color-rgb), 0.2);
+}
+.glass-message--danger i {
+  color: var(--danger-color);
+}

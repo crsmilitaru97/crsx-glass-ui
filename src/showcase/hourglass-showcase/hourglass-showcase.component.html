@@ -1,0 +1,23 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="By Size">
+        <div class="hourglass-showcase-container">
+          <crsx-hourglass size="small"></crsx-hourglass>
+          <crsx-hourglass size="medium"></crsx-hourglass>
+          <crsx-hourglass size="large"></crsx-hourglass>
+        </div>
+      </crsx-group>
+      <crsx-group label="Custom Colors">
+        <div class="hourglass-showcase-container">
+          <crsx-hourglass sandColor="#e6db74" frameColor="#94a3b8"></crsx-hourglass>
+          <crsx-hourglass sandColor="#a6e22e" glassColor="rgba(166, 226, 46, 0.1)"></crsx-hourglass>
+          <crsx-hourglass sandColor="#f92672"></crsx-hourglass>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="hourglassCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

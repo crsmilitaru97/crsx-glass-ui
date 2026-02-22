@@ -1,0 +1,120 @@
+:host {
+  display: inline-block;
+  --anim-duration: 8s;
+  --sand-color: var(--primary-color);
+  --frame-color: var(--glass-border-color);
+  --glass-color: var(--glass-bg);
+}
+
+.hourglass {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  animation: rotate var(--anim-duration) linear infinite;
+}
+
+.hourglass.is-small {
+  --size: 40px;
+}
+.hourglass.is-medium {
+  --size: 70px;
+}
+.hourglass.is-large {
+  --size: 100px;
+}
+
+.top-frame, .bottom-frame {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 10%;
+  background: var(--frame-color);
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.top-frame { top: 0; }
+.bottom-frame { bottom: 0; }
+
+.glass-bulb {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 40%;
+  background-color: var(--glass-color);
+  border: 2px solid var(--frame-color);
+  overflow: hidden;
+}
+
+.top-bulb {
+  top: 10%;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.bottom-bulb {
+  bottom: 10%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.sand {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--sand-color);
+}
+
+.top-sand {
+  top: 0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  animation: top-sand-animation var(--anim-duration) linear infinite;
+}
+
+.bottom-sand {
+  top: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  animation: bottom-sand-animation var(--anim-duration) linear infinite;
+}
+
+@keyframes rotate {
+  0%, 45% {
+    transform: rotate(0deg);
+  }
+  55%, 95% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes top-sand-animation {
+  0%    { transform: translateY(0%); }
+  45%   { transform: translateY(100%); }
+  54.9% { transform: translateY(100%); }
+  55%   { transform: translateY(-100%); }
+  95%   { transform: translateY(0%); }
+  100%  { transform: translateY(0%); }
+}
+
+@keyframes bottom-sand-animation {
+  0%    { transform: translateY(100%); }
+  45%   { transform: translateY(0%); }
+  54.9% { transform: translateY(0%); }
+  55%   { transform: translateY(0%); }
+  95%   { transform: translateY(-100%); }
+  100%  { transform: translateY(-100%); }
+}
+
+@keyframes stream-animation {
+  0% { opacity: 1; }
+  45% { opacity: 1; }
+  45.1% { opacity: 0; }
+  54.9% { opacity: 0; }
+  55% { opacity: 1; }
+  95% { opacity: 1; }
+  95.1% { opacity: 0; }
+  100% { opacity: 0; }
+}

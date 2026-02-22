@@ -1,0 +1,35 @@
+:host {
+  display: inline-block;
+}
+
+.spinner {
+  border-style: solid;
+  border-color: var(--glass-bg-hover);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner.is-small {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-width: 2px;
+}
+
+.spinner.is-medium {
+  width: 3rem;
+  height: 3rem;
+  border-width: 4px;
+}
+
+.spinner.is-large {
+  width: 5rem;
+  height: 5rem;
+  border-width: 6px;
+}

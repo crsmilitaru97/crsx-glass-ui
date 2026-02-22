@@ -1,0 +1,31 @@
+@if (isOpen()) {
+  <div class="modal-wrapper" (click)="onBackdropClick()">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog" (click)="$event.stopPropagation()" [style.max-width]="width()">
+      <div class="modal-header">
+        <h3 class="modal-title">{{ title() }}</h3>
+        @if (showCloseButton()) {
+          <button
+            type="button"
+            class="close-button"
+            (click)="closeModal()"
+            [disabled]="disabled()"
+            aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        }
+      </div>
+      <div class="modal-body">
+        @if (loading()) {
+          <div class="skeleton-container">
+            <div class="skeleton-line skeleton-active"></div>
+            <div class="skeleton-line long skeleton-active"></div>
+            <div class="skeleton-line short skeleton-active"></div>
+          </div>
+        } @else {
+          <ng-content></ng-content>
+        }
+      </div>
+    </div>
+  </div>
+}

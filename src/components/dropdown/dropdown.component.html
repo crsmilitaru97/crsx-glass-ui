@@ -1,0 +1,69 @@
+<div class="dropdown-wrapper">
+  @if (label()) {
+    <label [for]="triggerId" class="dropdown-label">{{ label() }}</label>
+  }
+  <div class="dropdown-container" [class.is-loading]="loading()">
+    <button
+      [id]="triggerId"
+      type="button"
+      class="dropdown-trigger"
+      (click)="toggleDropdown()"
+      [disabled]="loading() || disabled()">
+      @if (loading()) {
+        <div class="skeleton-line long skeleton-active"></div>
+      } @else {
+        <span class="dropdown-label-text">{{ displayLabel() }}</span>
+      }
+
+      <div class="dropdown-icons">
+        @if (isClearable()) {
+          <i class="fa-solid fa-xmark clear-icon" (click)="clearSelection($event)"></i>
+        }
+        <i class="fa-solid fa-chevron-down chevron-icon" [class.is-open]="isOpen()"></i>
+      </div>
+    </button>
+
+    @if (isOpen() && !loading()) {
+      <div class="dropdown-panel" [style]="panelStyle()">
+        @if (filter()) {
+          <div class="dropdown-filter-container">
+            <i class="fa-solid fa-magnifying-glass filter-icon"></i>
+            <input 
+              type="text" 
+              class="dropdown-filter-input" 
+              [placeholder]="filterPlaceholder()"
+              (input)="onFilterInput($event)"
+              (click)="$event.stopPropagation()">
+          </div>
+        }
+        <div class="dropdown-options-list" [style.max-height]="panelMaxHeight()">
+          @if (filteredOptions().length > 0) {
+            @for (option of filteredOptions(); track option) {
+              <button
+                class="dropdown-option"
+                [class.has-checkbox]="multiple()"
+                (click)="selectOption(option)">
+                @if (multiple()) {
+                  <div class="checkbox-like">
+                    <div class="checkbox-box" [class.is-checked]="isOptionSelected(option)">
+                      @if (isOptionSelected(option)) {
+                        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                      }
+                    </div>
+                    <span class="checkbox-label">{{ option }}</span>
+                  </div>
+                } @else {
+                  <span>{{ option }}</span>
+                }
+              </button>
+            }
+          } @else {
+            <div class="dropdown-empty-message">{{ emptyMessage() }}</div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div
+  class="spinner"
+  [class.is-small]="size() === 'small'"
+  [class.is-medium]="size() === 'medium'"
+  [class.is-large]="size() === 'large'"
+  [style.animation-duration]="speed() + 's'"
+  [style.border-top-color]="color()"
+  [style.border-width]="thickness()"
+  role="status"
+  aria-live="polite">
+</div>

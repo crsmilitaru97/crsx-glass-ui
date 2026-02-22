@@ -1,0 +1,29 @@
+@if (loading()) {
+  <div 
+    class="avatar-skeleton skeleton-active"
+    [class.is-small]="size() === 'small'"
+    [class.is-medium]="size() === 'medium'"
+    [class.is-large]="size() === 'large'"
+    [class.is-circle]="shape() === 'circle'"
+    [class.is-square]="shape() === 'square'">
+  </div>
+} @else {
+  <div 
+    class="avatar-container"
+    [class.is-small]="size() === 'small'"
+    [class.is-medium]="size() === 'medium'"
+    [class.is-large]="size() === 'large'"
+    [class.is-circle]="shape() === 'circle'"
+    [class.is-square]="shape() === 'square'"
+    [class.is-disabled]="disabled()"
+    [style.backgroundColor]="backgroundColor()"
+    [style.color]="textColor()">
+    @if (src()) {
+      <img [src]="src()" alt="Avatar" class="avatar-image" />
+    } @else if (label()) {
+      <span class="avatar-initials">{{ initials() }}</span>
+    } @else {
+      <i [class]="icon() + ' avatar-icon'"></i>
+    }
+  </div>
+}

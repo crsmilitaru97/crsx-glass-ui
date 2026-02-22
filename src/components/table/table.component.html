@@ -1,0 +1,54 @@
+<div class="table-container" [class.is-disabled]="disabled()">
+  @if (loading()) {
+    <table class="glass-table is-loading">
+      <thead>
+        <tr>
+          @for (col of columns(); track col.field) {
+            <th [style.width]="col.width">
+              <div class="skeleton-line skeleton-active"></div>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (_ of [0, 1, 2]; track $index) {
+          <tr>
+            @for (col of columns(); track col.field) {
+              <td>
+                <div class="skeleton-line skeleton-active"></div>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <table class="glass-table" [class.is-striped]="striped()" [class.has-hover]="rowHover()">
+      <thead>
+        <tr>
+          @for (col of columns(); track col.field) {
+            <th [style.width]="col.width">{{ col.header }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (data().length > 0) {
+          @for (row of data(); track trackByRow($index, row)) {
+            <tr 
+              (click)="selectRow(row)"
+              [class.is-selected]="selectedRow()?.id === row.id">
+              @for (col of columns(); track col.field) {
+                <td>{{ getCellValue(row, col.field) }}</td>
+              }
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+    @if (data().length === 0 && !loading()) {
+      <div class="table-empty-message">
+        {{ emptyMessage() }}
+      </div>
+    }
+  }
+</div>

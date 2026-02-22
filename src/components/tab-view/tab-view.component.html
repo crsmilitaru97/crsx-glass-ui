@@ -1,0 +1,39 @@
+<div class="tab-view-container" [class.is-loading]="loading()" [class.is-disabled]="disabled()">
+  <div class="tab-headers-wrapper">
+    <div class="tab-headers" (wheel)="onWheel($event)">
+      @if (loading()) {
+        @for (_ of [0, 1, 2, 3]; track $index) {
+          <div class="tab-header-skeleton skeleton-active"></div>
+        }
+      } @else {
+        <div class="tab-header-indicator" [style]="indicatorStyle()"></div>
+        @for (tab of tabs(); track tab; let i = $index) {
+          <button
+            #tabHeader
+            class="tab-header"
+            [class.is-active]="i === activeTabIndex()"
+            (click)="selectTab(i)"
+            type="button"
+            role="tab"
+            [disabled]="disabled()"
+            [attr.data-text]="tab.title()"
+            [style.padding]="tabPadding()">
+            {{ tab.title() }}
+          </button>
+        }
+      }
+    </div>
+  </div>
+
+  <div class="tab-content-container">
+    @if (loading()) {
+      <div class="skeleton-container">
+        <div class="skeleton-line skeleton-active"></div>
+        <div class="skeleton-line short skeleton-active"></div>
+        <div class="skeleton-line skeleton-active"></div>
+      </div>
+    } @else {
+      <ng-content></ng-content>
+    }
+  </div>
+</div>

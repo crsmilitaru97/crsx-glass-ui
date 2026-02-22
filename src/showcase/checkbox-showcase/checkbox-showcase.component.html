@@ -1,0 +1,28 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="By Size">
+        <div class="checkbox-container">
+          <crsx-checkbox label="Small" [(isChecked)]="checkboxState" size="small"></crsx-checkbox>
+          <crsx-checkbox label="Medium" [(isChecked)]="checkboxState" size="medium"></crsx-checkbox>
+          <crsx-checkbox label="Large" [(isChecked)]="checkboxState" size="large"></crsx-checkbox>
+        </div>
+      </crsx-group>
+      <crsx-group label="Custom Color">
+         <div class="checkbox-container">
+          <crsx-checkbox label="Success" [(isChecked)]="checkboxState" boxColor="#22c55e"></crsx-checkbox>
+          <crsx-checkbox label="Warning" [(isChecked)]="checkboxState" boxColor="#f59e0b"></crsx-checkbox>
+         </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="checkbox-container">
+          <crsx-checkbox label="Loading..." [loading]="true"></crsx-checkbox>
+          <crsx-checkbox label="Disabled checkbox" [disabled]="true"></crsx-checkbox>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="checkboxCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

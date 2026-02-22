@@ -1,0 +1,26 @@
+<div class="list-container" [class.is-loading]="loading()" [class.is-disabled]="disabled()">
+  @if (loading()) {
+    <div class="list-skeleton-container">
+      @for (_ of [0, 1, 2, 3]; track $index) {
+        <div class="list-item-skeleton">
+          <div class="skeleton-line long skeleton-active"></div>
+        </div>
+      }
+    </div>
+  } @else {
+    @if (items().length > 0) {
+      <ul class="list-items" [style.max-height]="maxHeight()">
+        @for (item of items(); track item.key) {
+          <li
+            class="list-item"
+            (click)="selectItem(item)"
+            [class.is-selected]="selectedItem()?.key === item.key">
+            <span class="list-item-label">{{ item.label }}</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="list-empty-message">{{ emptyMessage() }}</div>
+    }
+  }
+</div>

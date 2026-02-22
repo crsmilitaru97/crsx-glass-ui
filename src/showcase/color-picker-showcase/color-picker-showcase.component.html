@@ -1,0 +1,25 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Normal">
+        <div class="color-picker-showcase-container">
+          <crsx-color-picker label="Accent Color" [value]="selectedColor()" (colorChange)="selectedColor.set($event)"></crsx-color-picker>
+        </div>
+      </crsx-group>
+      <crsx-group label="With Hex Input & Size">
+        <div class="color-picker-showcase-container">
+          <crsx-color-picker label="Custom Color" [showHexInput]="true" size="large" [value]="selectedColor()" (colorChange)="selectedColor.set($event)"></crsx-color-picker>
+        </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="color-picker-showcase-container">
+          <crsx-color-picker label="Loading State" [loading]="true"></crsx-color-picker>
+          <crsx-color-picker label="Disabled State" [disabled]="true"></crsx-color-picker>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="colorPickerCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

@@ -1,0 +1,26 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Determinate">
+        <div class="progress-showcase-container">
+          <crsx-progress [value]="75"></crsx-progress>
+          <crsx-progress [value]="50" severity="success"></crsx-progress>
+        </div>
+      </crsx-group>
+      <crsx-group label="Indeterminate">
+        <div class="progress-showcase-container">
+          <crsx-progress [indeterminate]="true"></crsx-progress>
+        </div>
+      </crsx-group>
+       <crsx-group label="Custom Height & Color">
+        <div class="progress-showcase-container">
+          <crsx-progress [value]="60" height="1rem" trackColor="rgba(0,0,0,0.4)"></crsx-progress>
+          <crsx-progress [value]="80" height="0.5rem" severity="warning"></crsx-progress>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="progressCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

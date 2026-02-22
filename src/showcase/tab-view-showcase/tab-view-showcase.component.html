@@ -1,0 +1,39 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Normal">
+        <crsx-tab-view>
+          <crsx-tab title="Profile">
+            <p>This is the profile tab content. User details and settings can be displayed here.</p>
+          </crsx-tab>
+          <crsx-tab title="Settings">
+            <p>This is the settings tab content. Configure your application preferences.</p>
+          </crsx-tab>
+          <crsx-tab title="Billing">
+            <p>This is the billing tab content. View your subscription and payment history.</p>
+          </crsx-tab>
+        </crsx-tab-view>
+      </crsx-group>
+       <crsx-group label="Custom Padding">
+        <crsx-tab-view tabPadding="1rem 2rem">
+          <crsx-tab title="Spacious">
+            <p>This tab has more horizontal padding.</p>
+          </crsx-tab>
+          <crsx-tab title="Tab">
+            <p>Another tab.</p>
+          </crsx-tab>
+        </crsx-tab-view>
+      </crsx-group>
+      <crsx-group label="States">
+        <crsx-tab-view [loading]="true"></crsx-tab-view>
+        <crsx-tab-view [disabled]="true">
+          <crsx-tab title="Profile"></crsx-tab>
+          <crsx-tab title="Settings"></crsx-tab>
+        </crsx-tab-view>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="tabViewCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

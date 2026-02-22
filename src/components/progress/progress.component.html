@@ -1,0 +1,26 @@
+<div 
+  class="progress-container"
+  [class.is-disabled]="disabled()"
+  [class.is-indeterminate]="indeterminate()">
+  <div 
+    class="progress-bar-track" 
+    [attr.aria-valuenow]="indeterminate() ? null : value()" 
+    [attr.aria-busy]="indeterminate() ? 'true' : null"
+    [style.height]="height()"
+    [style.backgroundColor]="trackColor()"
+    aria-valuemin="0" 
+    aria-valuemax="100" 
+    role="progressbar">
+    <div
+      class="progress-bar-value"
+      [style.width.%]="indeterminate() ? null : value()"
+      [class.is-primary]="severity() === 'primary'"
+      [class.is-success]="severity() === 'success'"
+      [class.is-warning]="severity() === 'warning'"
+      [class.is-danger]="severity() === 'danger'">
+    </div>
+  </div>
+  @if (showValue() && !indeterminate()) {
+    <span class="progress-value-label">{{ value() }}%</span>
+  }
+</div>

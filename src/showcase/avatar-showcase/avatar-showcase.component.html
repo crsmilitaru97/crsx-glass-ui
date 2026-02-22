@@ -1,0 +1,29 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="By Size & Shape">
+        <div class="component-row">
+          <crsx-avatar size="small" label="AV"></crsx-avatar>
+          <crsx-avatar size="medium" label="AV"></crsx-avatar>
+          <crsx-avatar size="large" label="AV"></crsx-avatar>
+          <crsx-avatar size="large" shape="square" label="AV"></crsx-avatar>
+        </div>
+      </crsx-group>
+      <crsx-group label="Custom Colors">
+        <div class="component-row">
+          <crsx-avatar label="JD" backgroundColor="#a855f7" textColor="#ffffff"></crsx-avatar>
+          <crsx-avatar icon="fa-solid fa-robot" backgroundColor="#f97316" textColor="#1e293b"></crsx-avatar>
+        </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="component-showcase-vertical-flow">
+          <crsx-avatar [loading]="true" size="large"></crsx-avatar>
+          <crsx-avatar label="Jane Doe" [disabled]="true"></crsx-avatar>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="avatarCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

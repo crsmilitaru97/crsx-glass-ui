@@ -1,0 +1,68 @@
+<div class="app-layout">
+  <div class="sidebar-container" [class.is-collapsed]="!isNavMenuExpanded()">
+    <crsx-nav-menu 
+      [items]="filteredNavItems()" 
+      [selectedItem]="selectedNavItem()"
+      [(isExpanded)]="isNavMenuExpanded"
+      (selectionChange)="onNavSelect($event)"
+      [showSearch]="true"
+      (searchTermChange)="onSearchChange($event)">
+    </crsx-nav-menu>
+  </div>
+
+  <main class="main-content">
+    <crsx-card>
+      <div class="main-card-content-wrapper">
+        <header class="main-header">
+          <div class="header-content">
+            <h1 class="header-title">{{ selectedNavItem().label }}</h1>
+            <p class="header-subtitle">{{ selectedNavItem().description }}</p>
+          </div>
+        </header>
+
+        <div class="showcase-area">
+          <div class="showcase-content">
+            @switch (selectedNavItem().key) {
+              @case ('button') { <crsx-button-showcase></crsx-button-showcase> }
+              @case ('card') { <crsx-card-showcase></crsx-card-showcase> }
+              @case ('input') { <crsx-input-showcase></crsx-input-showcase> }
+              @case ('toggle') { <crsx-toggle-showcase></crsx-toggle-showcase> }
+              @case ('checkbox') { <crsx-checkbox-showcase></crsx-checkbox-showcase> }
+              @case ('dropdown') { <crsx-dropdown-showcase></crsx-dropdown-showcase> }
+              @case ('color-picker') { <crsx-color-picker-showcase></crsx-color-picker-showcase> }
+              @case ('menubar') { <crsx-menubar-showcase></crsx-menubar-showcase> }
+              @case ('nav-menu') { <crsx-nav-menu-showcase></crsx-nav-menu-showcase> }
+              @case ('tab-view') { <crsx-tab-view-showcase></crsx-tab-view-showcase> }
+              @case ('calendar') { <crsx-calendar-showcase></crsx-calendar-showcase> }
+              @case ('list') { <crsx-list-showcase></crsx-list-showcase> }
+              @case ('switch') { <crsx-switch-showcase></crsx-switch-showcase> }
+              @case ('table') { <crsx-table-showcase></crsx-table-showcase> }
+              @case ('avatar') { <crsx-avatar-showcase></crsx-avatar-showcase> }
+              @case ('spinner') { <crsx-spinner-showcase></crsx-spinner-showcase> }
+              @case ('hourglass') { <crsx-hourglass-showcase></crsx-hourglass-showcase> }
+              @case ('progress') { <crsx-progress-showcase></crsx-progress-showcase> }
+              @case ('paginator') { <crsx-paginator-showcase></crsx-paginator-showcase> }
+              @case ('modal') { <crsx-modal-showcase></crsx-modal-showcase> }
+              @case ('chat') { <crsx-chat-showcase></crsx-chat-showcase> }
+              @case ('message') { <crsx-message-showcase></crsx-message-showcase> }
+              @case ('group') { <crsx-group-showcase></crsx-group-showcase> }
+              @case ('code') { <crsx-code-showcase></crsx-code-showcase> }
+              @case ('about') { <crsx-about-showcase></crsx-about-showcase> }
+            }
+          </div>
+        </div>
+      </div>
+    </crsx-card>
+  </main>
+</div>
+
+<button
+  type="button"
+  class="about-button"
+  [class.is-active]="selectedNavItem()?.key === aboutNavItem.key"
+  (click)="selectAbout()">
+  <span class="about-button-label">{{ aboutNavItem.label }}</span>
+  <div class="about-button-icon-wrapper">
+    <i [class]="aboutNavItem.icon"></i>
+  </div>
+</button>

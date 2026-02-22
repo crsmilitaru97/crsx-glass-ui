@@ -1,0 +1,33 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="By Size">
+        <div class="switch-showcase-container">
+           <crsx-switch 
+            leftLabel="Off" 
+            rightLabel="On"
+            size="small"
+            [selection]="selectedSwitch()"
+            (selectionChange)="onSwitchChange($event)">
+          </crsx-switch>
+          <crsx-switch 
+            leftLabel="Monthly" 
+            rightLabel="Yearly"
+            size="medium"
+            [selection]="selectedSwitch()"
+            (selectionChange)="onSwitchChange($event)">
+          </crsx-switch>
+        </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="switch-showcase-container">
+          <crsx-switch leftLabel="A" rightLabel="B" [loading]="true"></crsx-switch>
+          <crsx-switch leftLabel="A" rightLabel="B" [disabled]="true"></crsx-switch>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="switchCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

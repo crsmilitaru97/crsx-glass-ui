@@ -1,0 +1,166 @@
+.glass-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid transparent;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: var(--border-radius-full);
+  color: var(--text-color-light);
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border-color: var(--glass-border-color);
+  box-shadow: var(--shadow-md);
+  transition: all 300ms ease-in-out;
+  cursor: pointer;
+  outline: none;
+  min-height: 2.75rem;
+}
+
+.glass-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.glass-button:hover:not(:disabled) {
+  background-color: var(--glass-bg-hover);
+}
+
+.glass-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.glass-button.is-loading {
+  cursor: wait;
+}
+
+.button-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: opacity 200ms ease;
+}
+
+.button-content .btn-icon {
+  font-size: 1.25rem;
+}
+
+.button-content.is-hidden {
+  opacity: 0;
+}
+
+crsx-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Sizes */
+.glass-button.is-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  min-height: 2.25rem;
+}
+
+.glass-button.is-large {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  min-height: 3.25rem;
+}
+
+.glass-button.is-full-width {
+  width: 100%;
+}
+
+/* Severities */
+.glass-button:not(.is-outline):not(.is-ghost) {
+  background-color: rgba(var(--primary-color-rgb), 0.2);
+  border-color: rgba(var(--primary-color-rgb), 0.3);
+}
+.glass-button:not(.is-outline):not(.is-ghost):hover:not(:disabled) {
+  background-color: rgba(var(--primary-color-rgb), 0.3);
+}
+
+.glass-button.glass-button--success:not(.is-outline):not(.is-ghost) {
+  background-color: rgba(var(--success-color-rgb), 0.2);
+  border-color: rgba(var(--success-color-rgb), 0.3);
+}
+.glass-button.glass-button--success:not(.is-outline):not(.is-ghost):hover:not(:disabled) {
+  background-color: rgba(var(--success-color-rgb), 0.3);
+}
+
+.glass-button.glass-button--warning:not(.is-outline):not(.is-ghost) {
+  background-color: rgba(var(--warning-color-rgb), 0.2);
+  border-color: rgba(var(--warning-color-rgb), 0.3);
+}
+.glass-button.glass-button--warning:not(.is-outline):not(.is-ghost):hover:not(:disabled) {
+  background-color: rgba(var(--warning-color-rgb), 0.3);
+}
+
+.glass-button.glass-button--danger:not(.is-outline):not(.is-ghost) {
+  background-color: rgba(var(--danger-color-rgb), 0.2);
+  border-color: rgba(var(--danger-color-rgb), 0.3);
+}
+.glass-button.glass-button--danger:not(.is-outline):not(.is-ghost):hover:not(:disabled) {
+  background-color: rgba(var(--danger-color-rgb), 0.3);
+}
+
+
+/* Variants */
+.glass-button.is-outline {
+  background-color: transparent;
+  border-color: rgba(var(--primary-color-rgb), 0.8);
+  color: var(--primary-color);
+}
+.glass-button.is-outline:hover:not(:disabled) {
+  background-color: rgba(var(--primary-color-rgb), 0.1);
+}
+.glass-button.is-outline.glass-button--success {
+  border-color: var(--success-color); color: var(--success-color);
+}
+.glass-button.is-outline.glass-button--success:hover:not(:disabled) {
+  background-color: rgba(var(--success-color-rgb), 0.1);
+}
+.glass-button.is-outline.glass-button--warning {
+  border-color: var(--warning-color); color: var(--warning-color);
+}
+.glass-button.is-outline.glass-button--warning:hover:not(:disabled) {
+  background-color: rgba(var(--warning-color-rgb), 0.1);
+}
+.glass-button.is-outline.glass-button--danger {
+  border-color: var(--danger-color); color: var(--danger-color);
+}
+.glass-button.is-outline.glass-button--danger:hover:not(:disabled) {
+  background-color: rgba(var(--danger-color-rgb), 0.1);
+}
+
+.glass-button.is-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--primary-color);
+}
+.glass-button.is-ghost:hover:not(:disabled) {
+  background-color: rgba(var(--primary-color-rgb), 0.1);
+}
+.glass-button.is-ghost.glass-button--success {
+  color: var(--success-color);
+}
+.glass-button.is-ghost.glass-button--success:hover:not(:disabled) {
+  background-color: rgba(var(--success-color-rgb), 0.1);
+}
+.glass-button.is-ghost.glass-button--warning {
+  color: var(--warning-color);
+}
+.glass-button.is-ghost.glass-button--warning:hover:not(:disabled) {
+  background-color: rgba(var(--warning-color-rgb), 0.1);
+}
+.glass-button.is-ghost.glass-button--danger {
+  color: var(--danger-color);
+}
+.glass-button.is-ghost.glass-button--danger:hover:not(:disabled) {
+  background-color: rgba(var(--danger-color-rgb), 0.1);
+}

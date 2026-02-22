@@ -1,0 +1,38 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Single Select">
+        <div class="dropdown-container">
+          <crsx-dropdown 
+            label="User Actions" 
+            [options]="dropdownOptions" 
+            placeholder="Select an action"
+            [selection]="selectedDropdownItem()"
+            (selectionChange)="onDropdownChange($event)"></crsx-dropdown>
+        </div>
+      </crsx-group>
+      <crsx-group label="Multi-select with Filter">
+        <div class="dropdown-container">
+          <crsx-dropdown
+            label="Permissions"
+            [options]="dropdownOptions"
+            placeholder="Select permissions"
+            [multiple]="true"
+            [filter]="true"
+            [showClear]="true"
+            [selection]="selectedDropdownItems()"
+            (selectionChange)="onMultiSelectDropdownChange($event)"></crsx-dropdown>
+        </div>
+      </crsx-group>
+      <crsx-group label="States">
+        <div class="dropdown-container">
+          <crsx-dropdown label="Loading State" [options]="[]" [loading]="true" placeholder="Loading..."></crsx-dropdown>
+          <crsx-dropdown label="Disabled State" [options]="dropdownOptions" placeholder="Disabled Dropdown" [disabled]="true"></crsx-dropdown>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="dropdownCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>

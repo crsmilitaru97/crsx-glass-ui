@@ -1,0 +1,37 @@
+<div class="input-wrapper"
+  [class.is-small]="size() === 'small'"
+  [class.is-medium]="size() === 'medium'"
+  [class.is-large]="size() === 'large'">
+  @if (label()) {
+    <label [for]="inputId" class="input-label">{{ label() }}</label>
+  }
+  <div 
+    class="input-container"
+    [class.has-icon-left]="iconLeft()"
+    [class.has-icon-right]="iconRight()"
+    [class.is-invalid]="errorMessage()"
+    [class.is-valid]="successMessage()">
+    @if (iconLeft()) {
+      <i [class]="iconLeft() + ' input-icon input-icon-left'"></i>
+    }
+    <input
+      [id]="inputId"
+      [type]="type()"
+      [placeholder]="placeholder()"
+      class="glass-input"
+      [disabled]="loading() || disabled()"
+      [class.is-loading]="loading()"
+      [class.skeleton-active]="loading()"
+      (input)="onInput($event)"
+    />
+    @if (iconRight()) {
+      <i [class]="iconRight() + ' input-icon input-icon-right'"></i>
+    }
+  </div>
+  @if (errorMessage()) {
+    <div class="input-message is-error">{{ errorMessage() }}</div>
+  }
+  @if (successMessage()) {
+    <div class="input-message is-success">{{ successMessage() }}</div>
+  }
+</div>

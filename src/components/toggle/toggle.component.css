@@ -1,0 +1,51 @@
+.toggle-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  border-radius: var(--border-radius-full);
+  border: 2px solid;
+  transition: background-color 200ms ease-in-out;
+  background-color: var(--glass-bg-hover);
+  border-color: var(--glass-border-color);
+  outline: none;
+}
+
+.toggle-switch[aria-checked="true"] {
+  background-color: var(--primary-color);
+  border-color: transparent;
+}
+
+.toggle-thumb {
+  pointer-events: none;
+  display: inline-block;
+  border-radius: var(--border-radius-full);
+  background-color: white;
+  box-shadow: var(--shadow-md);
+  transition: transform 200ms ease-in-out;
+}
+
+/* Sizes */
+.toggle-switch.is-small { height: 1.5rem; width: 2.75rem; }
+.toggle-switch.is-small .toggle-thumb { height: 1.2rem; width: 1.2rem; transform: translateX(0.1rem); }
+.toggle-switch.is-small[aria-checked="true"] .toggle-thumb { transform: translateX(1.4rem); }
+
+.toggle-switch.is-medium { height: 2rem; width: 3.5rem; }
+.toggle-switch.is-medium .toggle-thumb { height: 1.7rem; width: 1.7rem; transform: translateX(0); }
+.toggle-switch.is-medium[aria-checked="true"] .toggle-thumb { transform: translateX(1.5rem); }
+
+.toggle-switch.is-large { height: 2.5rem; width: 4.5rem; }
+.toggle-switch.is-large .toggle-thumb { height: 2.1rem; width: 2.1rem; transform: translateX(0.1rem); }
+.toggle-switch.is-large[aria-checked="true"] .toggle-thumb { transform: translateX(2.2rem); }
+
+
+.toggle-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle-switch.is-loading {
+  cursor: wait;
+}

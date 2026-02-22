@@ -1,0 +1,74 @@
+<div 
+  class="nav-menu" 
+  [class.is-loading]="loading()" 
+  [class.is-disabled]="disabled()" 
+  [class.is-collapsed]="!isExpanded()"
+  [style.width]="isExpanded() ? expandedWidth() : collapsedWidth()">
+  @if (showHeader()) {
+    <div class="nav-menu-header">
+      <div class="header-logo-title">
+        <i [class]="headerIcon() + ' logo-icon'"></i>
+        <span class="header-title">{{ headerTitle() }}</span>
+      </div>
+      @if(showSearch()) {
+        <button 
+          type="button" 
+          class="search-toggle-button"
+          (click)="toggleSearch()"
+          [class.is-active]="isSearchVisible()"
+          title="Search components"
+          aria-label="Toggle search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      }
+    </div>
+  }
+
+  @if (isSearchInputVisible()) {
+    <div class="search-input-container">
+      <crsx-input 
+        placeholder="Search..." 
+        iconLeft="fa-solid fa-magnifying-glass"
+        (valueChanged)="onSearchInput($event)"
+        size="small">
+      </crsx-input>
+    </div>
+  }
+
+  <div class="nav-items-container">
+    @if (loading()) {
+      <div class="nav-items-list-skeleton">
+        @for (_ of [0, 1, 2, 3]; track $index) {
+          <div class="nav-menu-item-skeleton skeleton-active"></div>
+        }
+      </div>
+    } @else {
+      <div class="nav-indicator" [style]="indicatorStyle()"></div>
+      <div class="nav-items-list">
+        @for (item of items(); track item.key; let i = $index) {
+          <button
+            #navItem
+            type="button"
+            class="nav-menu-item"
+            [class.is-active]="selectedIndex() === i"
+            (click)="selectItem(item)"
+            [disabled]="disabled() || item.disabled"
+            [title]="!isExpanded() ? item.label : ''">
+            <i [class]="item.icon + ' nav-menu-item-icon'"></i>
+            <span class="nav-menu-item-label">{{ item.label }}</span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  @if (showUserProfile()) {
+    <div 
+      class="nav-menu-footer"
+      (click)="toggleExpansion()"
+      [attr.aria-label]="isExpanded() ? 'Collapse menu' : 'Expand menu'"
+      [title]="isExpanded() ? 'Collapse menu' : 'Expand menu'">
+      <i class="collapse-icon" [class]="isExpanded() ? 'fa-solid fa-chevron-left' : 'fa-solid fa-chevron-right'"></i>
+    </div>
+  }
+</div>

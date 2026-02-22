@@ -1,0 +1,25 @@
+<button
+  class="glass-button"
+  [class.glass-button--success]="severity() === 'success'"
+  [class.glass-button--warning]="severity() === 'warning'"
+  [class.glass-button--danger]="severity() === 'danger'"
+  [class.is-small]="size() === 'small'"
+  [class.is-large]="size() === 'large'"
+  [class.is-full-width]="fullWidth()"
+  [class.is-outline]="variant() === 'outline'"
+  [class.is-ghost]="variant() === 'ghost'"
+  [disabled]="loading() || disabled()"
+  [class.is-loading]="loading()">
+  @if(loading()) {
+    <crsx-spinner size="small"></crsx-spinner>
+  }
+  <span class="button-content" [class.is-hidden]="loading()">
+    @if (icon() && iconPosition() === 'left') {
+      <i [class]="icon() + ' btn-icon'"></i>
+    }
+    <ng-content></ng-content>
+    @if (icon() && iconPosition() === 'right') {
+      <i [class]="icon() + ' btn-icon'"></i>
+    }
+  </span>
+</button>

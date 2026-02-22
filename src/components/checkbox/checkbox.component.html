@@ -1,0 +1,32 @@
+<label
+  class="checkbox-wrapper"
+  [class.is-loading]="loading()"
+  [class.is-disabled]="disabled()"
+  [class.is-small]="size() === 'small'"
+  [class.is-medium]="size() === 'medium'"
+  [class.is-large]="size() === 'large'">
+  <input
+    type="checkbox"
+    class="sr-only"
+    [checked]="isChecked()"
+    [disabled]="loading() || disabled()"
+    (change)="toggle()">
+
+  <div
+    class="checkbox-box"
+    [class.is-checked]="isChecked()"
+    [class.skeleton-active]="loading()"
+    [style.backgroundColor]="isChecked() && boxColor() ? boxColor() : null">
+    @if (isChecked() && !loading()) {
+      <svg class="checkmark" xmlns="http://www.w.3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+      </svg>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="skeleton-line medium skeleton-active"></div>
+  } @else {
+    <span class="checkbox-label">{{ label() }}</span>
+  }
+</label>

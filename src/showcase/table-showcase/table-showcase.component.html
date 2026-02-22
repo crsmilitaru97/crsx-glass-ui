@@ -1,0 +1,35 @@
+<crsx-tab-view>
+  <crsx-tab title="Example">
+    <div class="component-showcase-column">
+      <crsx-group label="Normal">
+        <div class="table-showcase-container">
+          <crsx-table 
+            [columns]="tableColumns" 
+            [data]="tableData"
+            [selectedRow]="selectedTableRow()"
+            (rowSelectionChange)="onTableRowSelect($event)"></crsx-table>
+        </div>
+      </crsx-group>
+      <crsx-group label="Striped & Hover">
+        <div class="table-showcase-container">
+           <crsx-table 
+            [columns]="tableColumns" 
+            [data]="tableData"
+            [striped]="true"
+            [rowHover]="true"
+            [selectedRow]="selectedTableRow()"
+            (rowSelectionChange)="onTableRowSelect($event)"></crsx-table>
+        </div>
+      </crsx-group>
+       <crsx-group label="States">
+        <div class="table-showcase-container">
+          <crsx-table [columns]="tableColumns" [data]="[]" [loading]="true"></crsx-table>
+          <crsx-table [columns]="tableColumns" [data]="tableData" [disabled]="true"></crsx-table>
+        </div>
+      </crsx-group>
+    </div>
+  </crsx-tab>
+  <crsx-tab title="Code">
+    <crsx-code [code]="tableCodeExample()" [readonly]="true"></crsx-code>
+  </crsx-tab>
+</crsx-tab-view>
